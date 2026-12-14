@@ -49,7 +49,7 @@ export default function Dashboard() {
               </div>
               <div className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${snapshot.isSimulationRunning ? 'bg-yellow-500' : 'bg-green-500'} animate-pulse`} />
-                <span className="text-sm font-mono">{snapshot.isSimulationRunning ? 'SIMULATION ACTIVE' : 'SYSTEM ONLINE'}</span>
+                <span className="text-sm font-mono">{snapshot.isSimulationRunning ? 'SIMULATION ACTIVE' : 'DEMO ENVIRONMENT'}</span>
               </div>
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground text-center">Security telemetry and detection activity</p>
+                  <p className="text-xs text-muted-foreground text-center">Simulated security telemetry and detection activity</p>
                 </div>
               </Card>
             </div>
@@ -127,7 +127,7 @@ export default function Dashboard() {
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-mono font-bold text-accent">DETECTION FEED</h2>
-                  <Badge className="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 gap-2"><Radio className="w-3 h-3" />LIVE</Badge>
+                  <Badge className="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 gap-2"><Radio className="w-3 h-3" />SIMULATED</Badge>
                 </div>
                 <div className="space-y-2 max-h-64 overflow-y-auto">
                   {snapshot.detections.length === 0 ? (
