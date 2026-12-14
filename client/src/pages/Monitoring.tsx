@@ -124,7 +124,7 @@ export default function Monitoring() {
                 <p className="text-sm text-muted-foreground">Simulated telemetry, detections and SOC visibility</p>
               </div>
               <Badge className="bg-green-500/10 text-green-300 border border-green-500/30 gap-2">
-                <Radio className="w-3 h-3 animate-pulse" /> LIVE
+                <Radio className="w-3 h-3 animate-pulse" /> SIMULATED
               </Badge>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function Monitoring() {
             <div className="lg:col-span-2">
               <Card className="glass glow-border">
                 <div className="p-6">
-                  <h2 className="text-lg font-mono font-bold mb-4 text-accent">CONNECTED DEVICES</h2>
+                  <h2 className="text-lg font-mono font-bold mb-4 text-accent">SAMPLE ENVIRONMENT</h2>
                   <div className="space-y-3">
                     {devices.map((device) => (
                       <div key={device.id} className="p-4 bg-card/30 rounded border border-border/20 hover:border-accent/30 transition-all">
@@ -175,7 +175,7 @@ export default function Monitoring() {
             <div className="lg:col-span-1">
               <Card className="glass glow-border h-full">
                 <div className="p-6">
-                  <h2 className="text-lg font-mono font-bold mb-4 text-accent">SOC HEALTH</h2>
+                  <h2 className="text-lg font-mono font-bold mb-4 text-accent">DEMO TELEMETRY</h2>
                   <div className="space-y-4">
                     <div><p className="text-sm text-muted-foreground mb-2">Telemetry Events</p><p className="text-2xl font-mono font-bold text-cyan-400">{snapshot.events.length}</p></div>
                     <div className="pt-4 border-t border-border/20"><p className="text-sm text-muted-foreground mb-2">High-Risk Events</p><p className="text-2xl font-mono font-bold text-orange-400">{highRiskEvents}</p></div>
