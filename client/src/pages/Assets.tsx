@@ -314,7 +314,7 @@ export default function Assets() {
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div>
                   <h2 className="font-mono font-bold text-accent">ENDPOINT INTELLIGENCE</h2>
-                  <p className="text-xs text-muted-foreground mt-1">Risk is calculated from observed events, detections, and persisted incidents.</p>
+                  <p className="text-xs text-muted-foreground mt-1">Risk is calculated from observed events, detections, and demo incidents.</p>
                 </div>
                 <Badge className="bg-card/50 border border-border/20 text-muted-foreground">{data.events.length} events · {data.detections.length} detections</Badge>
               </div>
@@ -462,7 +462,7 @@ export default function Assets() {
                     ? `This asset is linked to ${selectedAsset.incidentCount} persisted incident${selectedAsset.incidentCount === 1 ? '' : 's'}. Review the incident timeline before treating the endpoint as contained.`
                     : selectedAsset.detectionCount > 0
                       ? `This asset generated ${selectedAsset.detectionCount} detection${selectedAsset.detectionCount === 1 ? '' : 's'}. Review the associated telemetry and ATT&CK techniques for investigation.`
-                      : 'No persisted detections or incidents are currently linked to this asset.'}
+                      : 'No demo detections or incidents are currently linked to this asset.'}
                 </p>
               </Card>
             </div>
