@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Save, Bell, Lock, Database, Zap, Network } from 'lucide-react';
+import { Save, Bell, Lock, Database, Zap, Network, Info } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -44,6 +44,15 @@ export default function Settings() {
         </div>
 
         <div className="max-w-4xl mx-auto px-6 py-8 space-y-6">
+          <Card className="border border-cyan-500/30 bg-cyan-500/5 p-4">
+            <div className="flex items-start gap-3">
+              <Info className="w-5 h-5 text-cyan-300 mt-0.5 shrink-0" />
+              <div>
+                <p className="font-mono text-sm text-cyan-200">PUBLIC DEMO — PREVIEW SETTINGS</p>
+                <p className="text-xs text-muted-foreground mt-1">These controls demonstrate the planned configuration interface. Email, Slack, backups, two-factor authentication and automated response are not connected to real services in this browser demo. No changes are made to your computer or network.</p>
+              </div>
+            </div>
+          </Card>
           {/* Detection Systems */}
           <Card className="glass glow-border p-6">
             <div className="flex items-center gap-3 mb-6">
