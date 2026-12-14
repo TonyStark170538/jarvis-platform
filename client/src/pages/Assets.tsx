@@ -17,7 +17,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { securityApi } from '@/security/api';
+import { securityStore } from '@/security/securityStore';
 import type {
   SecurityDetection,
   SecurityEvent,
@@ -214,27 +214,31 @@ export default function Assets() {
   const [error, setError] = useState<string | null>(null);
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null);
 
-  const loadAssets = async () => {
-    setLoading(true);
+  const loadAssets = () => {
+    const snapshot = securityStore.getSnapshot();
+    setData({
+      events: snapshot.events,
+      detections: snapshot.detections,
+      incidents: snapshot.incidents,
+      updatedAt: new Date().toISOString(),
+    });
+    setLastRefresh(new Date());
+    setLoading(false);
     setError(null);
-    try {
-      const snapshot = await securityApi.snapshot();
+  };
+
+  useEffect(() => {
+    loadAssets();
+    return securityStore.subscribe((snapshot) => {
       setData({
         events: snapshot.events,
         detections: snapshot.detections,
         incidents: snapshot.incidents,
-        updatedAt: snapshot.updatedAt,
+        updatedAt: new Date().toISOString(),
       });
       setLastRefresh(new Date());
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load asset telemetry');
-    } finally {
       setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    void loadAssets();
+    });
   }, []);
 
   const assets = useMemo(() => buildAssets(data), [data]);
@@ -265,12 +269,12 @@ export default function Assets() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-bold font-mono">ASSETS</h1>
-                <p className="text-sm text-muted-foreground">Endpoint inventory derived from persisted security telemetry</p>
+                <p className="text-sm text-muted-foreground">Asset inventory derived from simulated security telemetry</p>
               </div>
               <div className="flex items-center gap-2">
                 <Badge className="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 gap-2">
                   <Activity className="w-3 h-3" />
-                  {loading ? 'SYNCING' : 'LIVE DATA'}
+                  {loading ? 'LOADING' : 'SIMULATED DATA'}
                 </Badge>
                 <Button variant="outline" size="sm" onClick={() => void loadAssets()} disabled={loading} className="gap-2">
                   <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -310,7 +314,7 @@ export default function Assets() {
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div>
                   <h2 className="font-mono font-bold text-accent">ENDPOINT INTELLIGENCE</h2>
-                  <p className="text-xs text-muted-foreground mt-1">Risk is calculated from observed events, detections, and persisted incidents.</p>
+                  <p className="text-xs text-muted-foreground mt-1">Risk is calculated from observed events, detections, and demo incidents.</p>
                 </div>
                 <Badge className="bg-card/50 border border-border/20 text-muted-foreground">{data.events.length} events · {data.detections.length} detections</Badge>
               </div>
@@ -388,7 +392,7 @@ export default function Assets() {
 
           {data.updatedAt && (
             <p className="text-[11px] text-muted-foreground font-mono mt-6 text-right">
-              Backend snapshot: {formatTime(data.updatedAt)}
+              Demo snapshot: {formatTime(data.updatedAt)}
             </p>
           )}
         </div>
@@ -458,7 +462,7 @@ export default function Assets() {
                     ? `This asset is linked to ${selectedAsset.incidentCount} persisted incident${selectedAsset.incidentCount === 1 ? '' : 's'}. Review the incident timeline before treating the endpoint as contained.`
                     : selectedAsset.detectionCount > 0
                       ? `This asset generated ${selectedAsset.detectionCount} detection${selectedAsset.detectionCount === 1 ? '' : 's'}. Review the associated telemetry and ATT&CK techniques for investigation.`
-                      : 'No persisted detections or incidents are currently linked to this asset.'}
+                      : 'No demo detections or incidents are currently linked to this asset.'}
                 </p>
               </Card>
             </div>

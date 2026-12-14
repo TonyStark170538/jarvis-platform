@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { securityApi, type SecurityIncidentDetail } from '@/security/api';
+import { securityStore } from '@/security/securityStore';
 import type { SecuritySeverity } from '@/security/types';
 
 export interface ForensicIncident {
@@ -72,7 +73,7 @@ export default function ForensicIncidentModal({
     setSaving(true);
     setError(null);
     try {
-      await securityApi.updateIncidentAssignee(incident.backendId, assignee.trim());
+      await securityStore.updateIncidentAssignee(incident.backendId, assignee.trim());
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to update assignee');
@@ -171,7 +172,7 @@ export default function ForensicIncidentModal({
             {loading ? (
               <Empty text="Loading forensic data…" />
             ) : events.length === 0 ? (
-              <Empty text="No persisted events attached to this incident." />
+              <Empty text="No simulated events attached to this incident." />
             ) : (
               events.map((event) => (
                 <Card key={event.id} className="p-4 md:p-5 bg-card/50 border-border/20">
