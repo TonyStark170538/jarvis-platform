@@ -90,7 +90,7 @@ export class SecurityStore {
   }
 
   async hydrateFromBackend(): Promise<void> {
-    if (DEMO_MODE) return;
+    if (DEMO_MODE) { this.restoreDemoState(); this.emit(); return; }
     try {
       const snapshot = await securityApi.snapshot();
       this.events = snapshot.events.slice(0, MAX_EVENTS);
