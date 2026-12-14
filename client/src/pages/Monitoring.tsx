@@ -121,7 +121,7 @@ export default function Monitoring() {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold font-mono">MONITORING</h1>
-                <p className="text-sm text-muted-foreground">Real-time telemetry, detections and SOC visibility</p>
+                <p className="text-sm text-muted-foreground">Simulated telemetry, detections and SOC visibility</p>
               </div>
               <Badge className="bg-green-500/10 text-green-300 border border-green-500/30 gap-2">
                 <Radio className="w-3 h-3 animate-pulse" /> LIVE
