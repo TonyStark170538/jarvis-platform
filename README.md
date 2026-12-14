@@ -10,7 +10,7 @@ J.A.R.V.I.S. is evolving from a web-based security operations dashboard into a c
 
 The long-term vision is to combine a desktop command interface, lightweight endpoint agents, network monitoring sensors, a central detection and event-processing service, and an AI assistant with configurable permissions. The AI is intended to help users understand security events, investigate suspicious activity, recommend actions, and — when explicitly authorised by the user or a predefined policy — carry out approved response actions.
 
-The project is being developed in stages. The current codebase contains the web application and security operations features described below. Multi-device endpoint agents, full network monitoring, desktop packaging, and autonomous AI response are part of the planned direction and should not be considered completed capabilities yet.
+The public portfolio demo runs without login or a paid backend. It uses simulated security telemetry stored locally in the visitor’s browser; it does not monitor the visitor’s actual computer or network. The project is being developed in stages. The current codebase contains the web application and security operations features described below. Multi-device endpoint agents, full network monitoring, desktop packaging, and autonomous AI response are part of the planned direction and should not be considered completed capabilities yet.
 
 ## 🎯 Project Direction
 
@@ -137,7 +137,7 @@ Custom animations include:
 
 - Pulsating threat indicators
 - Rotating security borders
-- Live data stream effects
+- Simulated data stream effects
 - Interactive system status changes
 
 ### Accessibility
