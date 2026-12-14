@@ -141,13 +141,13 @@ export default function Incidents() {
               <div>
                 <h1 className="text-3xl font-bold font-mono">INCIDENTS</h1>
                 <p className="text-sm text-muted-foreground">
-                  Persisted incidents and live forensic investigation
+                  Simulated incidents and local forensic investigation
                 </p>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge className="bg-cyan-500/10 text-cyan-300 border-cyan-500/30 border gap-2">
                   <Radio className="w-3 h-3" />
-                  {snapshot.backendOnline ? 'LIVE' : 'OFFLINE'}
+                  {snapshot.backendOnline ? 'LIVE' : 'LOCAL DEMO'}
                 </Badge>
                 <Badge className="bg-red-500/20 text-red-300 border-red-500/30 border">
                   {incidents.filter((incident) => incident.status === 'open').length} Open
@@ -235,7 +235,7 @@ export default function Incidents() {
           {incidents.length === 0 ? (
             <Card className="glass glow-border p-10 text-center">
               <AlertTriangle className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
-              <p className="font-mono text-sm text-muted-foreground">No persisted incidents yet.</p>
+              <p className="font-mono text-sm text-muted-foreground">No incidents in this demo session.</p>
               <p className="text-xs text-muted-foreground mt-1">Run a scenario in Attack Lab to generate telemetry.</p>
             </Card>
           ) : filteredIncidents.length === 0 ? (
