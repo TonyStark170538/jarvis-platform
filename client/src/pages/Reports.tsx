@@ -152,8 +152,8 @@ export default function Reports() {
           <div className="max-w-7xl mx-auto px-6 py-4">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <div className="flex items-center gap-3"><h1 className="text-3xl font-bold font-mono">REPORTS</h1><Badge className="bg-cyan-500/10 text-cyan-300 border-cyan-500/30 border">{snapshot.backendOnline ? 'LIVE DATA' : 'OFFLINE'}</Badge></div>
-                <p className="text-sm text-muted-foreground">Security analytics calculated from persisted J.A.R.V.I.S. telemetry</p>
+                <div className="flex items-center gap-3"><h1 className="text-3xl font-bold font-mono">REPORTS</h1><Badge className="bg-cyan-500/10 text-cyan-300 border-cyan-500/30 border">{snapshot.backendOnline ? 'LIVE DATA' : 'SIMULATED DATA'}</Badge></div>
+                <p className="text-sm text-muted-foreground">Security analytics calculated from simulated J.A.R.V.I.S. telemetry</p>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 <div className="flex rounded-md border border-border/40 overflow-hidden">{[7, 30, 90].map((value) => <Button key={value} size="sm" variant={period === value ? 'default' : 'ghost'} className="rounded-none font-mono" onClick={() => setPeriod(value as Period)}>{value}D</Button>)}</div>
