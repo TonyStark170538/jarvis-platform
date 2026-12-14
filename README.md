@@ -1,18 +1,36 @@
-# 🛡️ J.A.R.V.I.S. Cybersecurity Platform
+# 🛡️ J.A.R.V.I.S. — Personal Cybersecurity Operations Platform
 
-> A futuristic cybersecurity command center inspired by Tony Stark's J.A.R.V.I.S. — combining security monitoring, threat intelligence, incident response, and red team simulation into a single holographic-style interface.
+> A developing personal cybersecurity operations platform designed to bring endpoint visibility, network monitoring, threat detection, investigation, controlled response, and AI-assisted security operations into one central command environment.
 
 ![J.A.R.V.I.S. Cybersecurity Platform]
 
 ## 🚀 Overview
 
-J.A.R.V.I.S. is a modern cybersecurity dashboard designed as a centralized security operations platform (SOC). The project recreates a futuristic command center experience with a dark interface, neon holographic elements, real-time security visualization, and interactive threat management tools.
+J.A.R.V.I.S. is evolving from a web-based security operations dashboard into a central platform for monitoring and managing the security of multiple authorised computers, servers, and networks.
 
-The platform focuses on presenting complex cybersecurity data in a clear, efficient, and visually engaging way — similar to professional Security Operations Center environments.
+The long-term vision is to combine a desktop command interface, lightweight endpoint agents, network monitoring sensors, a central detection and event-processing service, and an AI assistant with configurable permissions. The AI is intended to help users understand security events, investigate suspicious activity, recommend actions, and — when explicitly authorised by the user or a predefined policy — carry out approved response actions.
 
-## ✨ Features
+The project is being developed in stages. The current codebase contains the web application and security operations features described below. Multi-device endpoint agents, full network monitoring, desktop packaging, and autonomous AI response are part of the planned direction and should not be considered completed capabilities yet.
+
+## 🎯 Project Direction
+
+J.A.R.V.I.S. is intended to support both a single-computer setup and a larger environment managed from one central console.
+
+The planned architecture includes:
+
+- **Desktop Console:** A downloadable interface for managing security operations.
+- **Endpoint Agents:** Lightweight components installed on authorised computers and servers to collect security telemetry.
+- **Network Sensors:** Components that provide visibility into authorised network activity.
+- **Central Security Service:** Event processing, detection, correlation, policies, authentication, and coordination across connected systems.
+- **AI Security Assistant:** Analysis, explanations, investigation support, recommendations, and configurable action permissions.
+- **Local and Central Storage:** Local storage for offline operation and caching, with a central database for multi-device environments.
+
+AI authority is intended to be configurable, ranging from read-only advice to approval-required actions and policy-based autonomy. Actions must remain within explicitly granted permissions, with auditability and the ability to revoke or stop access.
+
+## ✨ Current Application Features
 
 ### 📊 Security Dashboard
+
 A central command interface displaying:
 
 - System security metrics
@@ -30,9 +48,9 @@ A security testing environment for simulated attacks:
 - Custom attack workflows
 - Red team exercise management
 
-### 🌐 Real-Time Monitoring
+### 🌐 Monitoring
 
-Live infrastructure monitoring including:
+Security and infrastructure visibility features:
 
 - Connected device tracking
 - Network health status
@@ -50,7 +68,7 @@ Security incident management with:
 
 ### 🖥️ Asset Management
 
-Complete asset visibility:
+Asset visibility features:
 
 - Device inventory
 - Vulnerability tracking
@@ -59,7 +77,7 @@ Complete asset visibility:
 
 ### 📈 Security Reports
 
-Analytics and reporting system:
+Analytics and reporting features:
 
 - Security performance insights
 - Threat analytics
@@ -68,7 +86,7 @@ Analytics and reporting system:
 
 ### 🧠 Threat Intelligence
 
-Threat intelligence management:
+Threat intelligence management concepts:
 
 - IOC (Indicators of Compromise) tracking
 - Threat feeds
@@ -124,11 +142,10 @@ Custom animations include:
 
 ### Accessibility
 
-The platform maintains:
+The platform aims to maintain:
 
-- WCAG AA contrast standards
+- Strong contrast and readable typography
 - Clear information hierarchy
-- Readable typography
 - Consistent UI patterns
 
 ---
@@ -150,7 +167,7 @@ The platform maintains:
 - Space Mono typography
 - Roboto font system
 
-## Security Concepts Implemented
+## Security Concepts
 
 - Security monitoring dashboards
 - Threat visualization
@@ -160,4 +177,11 @@ The platform maintains:
 - Red team simulation interface
 
 ---
+
+## 🗺️ Development Roadmap
+
+1. **Working Web Demo:** Make the existing web application reliable as a portfolio demo, including a self-contained demo experience that does not depend on unavailable external infrastructure.
+2. **Desktop Application:** Package the interface as a downloadable desktop application and introduce local services and storage for offline or single-computer use.
+3. **Endpoint and Network Monitoring:** Develop authorised endpoint agents and network sensors, connect multiple systems to the central platform, and add secure device management.
+4. **AI-Assisted Security Operations:** Introduce an AI assistant with transparent reasoning, configurable permissions, approval workflows, policy-based autonomy, and auditable response actions.
 
